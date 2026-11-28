@@ -1,21 +1,23 @@
 work,material,unit,price,coverage,layers,tier,store,url,verified
-walls_paint,Краска для стен 9 л (эконом),банка,14000,70,2,эконом,заполнить,,нет
-walls_paint,Краска для стен 9 л (оптимум),банка,26000,70,2,оптимум,заполнить,,нет
-walls_paint,Краска для стен 9 л (премиум),банка,48000,70,2,премиум,заполнить,,нет
-walls_paint,Грунтовка глубокого проникновения 10 л,канистра,9000,90,1,любой,заполнить,,нет
-walls_paint,Шпаклёвка финишная 25 кг,мешок,6500,25,1,любой,заполнить,,нет
-walls_wallpaper,Обои 1.06x10 м (эконом),рулон,4500,10,1,эконом,заполнить,,нет
-walls_wallpaper,Обои 1.06x10 м (оптимум),рулон,9000,10,1,оптимум,заполнить,,нет
-walls_wallpaper,Обои 1.06x10 м (премиум),рулон,22000,10,1,премиум,заполнить,,нет
-walls_wallpaper,Клей обойный,пачка,1800,30,1,любой,заполнить,,нет
+walls_paint,Краска Gaudi Paint интерьерная «Белоснежка» 15 кг,ведро 15 кг,9000,80.0,2,эконом,"СтройДом, Алматы",https://stroydom.kz/catalog/product/8284-kraska-gaudi-paint-interernaya-belosnezhka-15kg/,"да, 28.11.2026"
+walls_paint,"Краска Текс Профи для стен и потолка, супербелая, 9 л",ведро 9 л,18100,72.0,2,оптимум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/7617-kraska-teks-profi-9-l-vodno-dispersionnaya-interernaya-dlya-sten-i-potolka-superbelaya/,"да, 28.11.2026"
+walls_paint,"Краска Текс Профи моющаяся для стен и потолка, 9 л",ведро 9 л,24700,72.0,2,премиум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/7621-kraska-teks-profi-9-l-vodno-dispersionnaya-moyushchayasya-dlya-sten-i-potolka/,"да, 28.11.2026"
+walls_paint,Грунтовка AlinEX PRIMER 10 кг (для стен и потолков),канистра 10 кг,8000,80.0,1,любой,"СтройДом, Алматы",https://stroydom.kz/catalog/product/1571-gruntovka-alinex-primer-10-kg-dlya-sten-i-potolkov-polimernaya-morozostoykaya/,"да, 28.11.2026"
+walls_paint,Шпатлёвка Knauf Rotband Pasta 18 кг (виниловая),ведро 18 кг,8500,15.0,1,эконом,"СтройДом, Алматы",https://stroydom.kz/catalog/product/2165-shpatlevka-knauf-rotband-pasta-18-kg-vinilovaya/,"да, 28.11.2026"
+walls_paint,Шпатлёвка Vetonit LR Pasta Brilliant 18 кг (под окраску),ведро 18 кг,11000,15.0,1,оптимум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/5417-shpaklevka-vetonit-lr-pasta-brilliant-superfinishnaya-pod-okrasku-18-kg/,"да, 28.11.2026"
+walls_paint,"Шпаклёвка Dano Top 5, 16,5 кг","ведро 16,5 кг",18300,14.0,1,премиум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/5607-shpaklevka-dano-top-5-16-5-kg/,"да, 28.11.2026"
+walls_wallpaper,Обои 1.06x10 м (эконом),рулон,4500,10.0,1,эконом,заполнить,,нет
+walls_wallpaper,Обои 1.06x10 м (оптимум),рулон,9000,10.0,1,оптимум,заполнить,,нет
+walls_wallpaper,Обои 1.06x10 м (премиум),рулон,22000,10.0,1,премиум,заполнить,,нет
+walls_wallpaper,Клей обойный,пачка,1800,30.0,1,любой,заполнить,,нет
 floor_laminate,Ламинат 33 класс (эконом),упаковка 2.2 м2,6500,2.2,1,эконом,заполнить,,нет
 floor_laminate,Ламинат 33 класс (оптимум),упаковка 2.2 м2,11000,2.2,1,оптимум,заполнить,,нет
 floor_laminate,Ламинат 34 класс (премиум),упаковка 2.2 м2,19000,2.2,1,премиум,заполнить,,нет
-floor_laminate,Подложка под ламинат,рулон 10 м2,3500,10,1,любой,заполнить,,нет
-ceiling_paint,Краска потолочная 9 л (эконом),банка,12000,70,2,эконом,заполнить,,нет
-ceiling_paint,Краска потолочная 9 л (оптимум),банка,19000,70,2,оптимум,заполнить,,нет
-ceiling_paint,Краска потолочная 9 л (премиум),банка,34000,70,2,премиум,заполнить,,нет
+floor_laminate,Подложка под ламинат,рулон 10 м2,3500,10.0,1,любой,заполнить,,нет
+ceiling_paint,Краска Gaudi Paint интерьерная «Белоснежка» 15 кг,ведро 15 кг,9000,80.0,2,эконом,"СтройДом, Алматы",https://stroydom.kz/catalog/product/8284-kraska-gaudi-paint-interernaya-belosnezhka-15kg/,"да, 28.11.2026"
+ceiling_paint,"Краска Текс Профи для стен и потолка, супербелая, 9 л",ведро 9 л,18100,72.0,2,оптимум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/7617-kraska-teks-profi-9-l-vodno-dispersionnaya-interernaya-dlya-sten-i-potolka-superbelaya/,"да, 28.11.2026"
+ceiling_paint,"Краска Текс Профи моющаяся для стен и потолка, 9 л",ведро 9 л,24700,72.0,2,премиум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/7621-kraska-teks-profi-9-l-vodno-dispersionnaya-moyushchayasya-dlya-sten-i-potolka/,"да, 28.11.2026"
 plinth,Плинтус 2.5 м (эконом),штука,1200,2.5,1,эконом,заполнить,,нет
 plinth,Плинтус 2.5 м (оптимум),штука,2600,2.5,1,оптимум,заполнить,,нет
 plinth,Плинтус 2.5 м (премиум),штука,5200,2.5,1,премиум,заполнить,,нет
-plinth,Крепёж и уголки (комплект),комплект,900,10,1,любой,заполнить,,нет
+plinth,Крепёж и уголки (комплект),комплект,900,10.0,1,любой,заполнить,,нет
