@@ -6,18 +6,18 @@ walls_paint,Грунтовка AlinEX PRIMER 10 кг (для стен и пот�
 walls_paint,Шпатлёвка Knauf Rotband Pasta 18 кг (виниловая),ведро 18 кг,8500,15.0,1,эконом,"СтройДом, Алматы",https://stroydom.kz/catalog/product/2165-shpatlevka-knauf-rotband-pasta-18-kg-vinilovaya/,"да, 28.11.2026"
 walls_paint,Шпатлёвка Vetonit LR Pasta Brilliant 18 кг (под окраску),ведро 18 кг,11000,15.0,1,оптимум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/5417-shpaklevka-vetonit-lr-pasta-brilliant-superfinishnaya-pod-okrasku-18-kg/,"да, 28.11.2026"
 walls_paint,"Шпаклёвка Dano Top 5, 16,5 кг","ведро 16,5 кг",18300,14.0,1,премиум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/5607-shpaklevka-dano-top-5-16-5-kg/,"да, 28.11.2026"
-walls_wallpaper,Обои 1.06x10 м (эконом),рулон,4500,10.0,1,эконом,заполнить,,нет
-walls_wallpaper,Обои 1.06x10 м (оптимум),рулон,9000,10.0,1,оптимум,заполнить,,нет
-walls_wallpaper,Обои 1.06x10 м (премиум),рулон,22000,10.0,1,премиум,заполнить,,нет
-walls_wallpaper,Клей обойный,пачка,1800,30.0,1,любой,заполнить,,нет
-floor_laminate,Ламинат 33 класс (эконом),упаковка 2.2 м2,6500,2.2,1,эконом,заполнить,,нет
-floor_laminate,Ламинат 33 класс (оптимум),упаковка 2.2 м2,11000,2.2,1,оптимум,заполнить,,нет
+walls_wallpaper,"Обои флизелиновые Simple Rovno SP31233-21a, 1,06x10,05 м",рулон,5980,10.65,1,эконом,Леман ПРО,https://lemanapro.kz/product/oboi-flizelinovye-simple-rovno-bezhevye-106-m-sp31233-21a-89411624/,"да, 03.12.2026"
+walls_wallpaper,"Обои флизелиновые Erismann Comfort ЭР60562-04, 1,06x10 м",рулон,7910,10.6,1,оптимум,Леман ПРО,https://lemanapro.kz/product/oboi-flizelinovye-erismann-comfort-serye-106-m-er60562-04-89337540/,"да, 03.12.2026"
+walls_wallpaper,"Обои флизелиновые Victoria Stenova Дубай VS281057, 1,06x10 м",рулон,13410,10.6,1,премиум,Леман ПРО,https://lemanapro.kz/product/oboi-flizelinovye-victoria-stenova-dubay-serye-106-m-vs281057-83616597/,"да, 03.12.2026"
+walls_wallpaper,"Клей для флизелиновых и виниловых обоев MONLID, 80 м²",пачка,2680,80.0,1,любой,Леман ПРО,https://lemanapro.kz/product/kley-dlya-flizelinovyh-i-vinilovyh-oboev-monlid-80-m-89453401/,"да, 03.12.2026"
+floor_laminate,"Ламинат Arteo 8S Дуб Дакар, 8 мм, 33 класс (11 350 ₸/м²)",упаковка 2.03 м2,23041,2.03,1,эконом,Floors.kz,https://floors.kz/product/laminat-arteo-8s-dub-dakar/,"да, 03.12.2026"
+floor_laminate,"Ламинат Arteo 10XL Дуб Серенгети, 10 мм, 33 класс (12 750 ₸/м²)",упаковка 1.799 м2,22937,1.799,1,оптимум,Floors.kz,https://floors.kz/product/laminat-arteo-10xl-dub-serengeti/,"да, 03.12.2026"
 floor_laminate,Ламинат 34 класс (премиум),упаковка 2.2 м2,19000,2.2,1,премиум,заполнить,,нет
-floor_laminate,Подложка под ламинат,рулон 10 м2,3500,10.0,1,любой,заполнить,,нет
+floor_laminate,"Подложка ВПЭ под ламинат 2 мм, 12 м²",рулон 12 м2,2150,12.0,1,любой,Леман ПРО,https://lemanapro.kz/product/podlozhka-vpe-pod-laminat-2-mm-12-m-18343378/,"да, 03.12.2026"
 ceiling_paint,Краска Gaudi Paint интерьерная «Белоснежка» 15 кг,ведро 15 кг,9000,80.0,2,эконом,"СтройДом, Алматы",https://stroydom.kz/catalog/product/8284-kraska-gaudi-paint-interernaya-belosnezhka-15kg/,"да, 28.11.2026"
 ceiling_paint,"Краска Текс Профи для стен и потолка, супербелая, 9 л",ведро 9 л,18100,72.0,2,оптимум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/7617-kraska-teks-profi-9-l-vodno-dispersionnaya-interernaya-dlya-sten-i-potolka-superbelaya/,"да, 28.11.2026"
 ceiling_paint,"Краска Текс Профи моющаяся для стен и потолка, 9 л",ведро 9 л,24700,72.0,2,премиум,"СтройДом, Алматы",https://stroydom.kz/catalog/product/7621-kraska-teks-profi-9-l-vodno-dispersionnaya-moyushchayasya-dlya-sten-i-potolka/,"да, 28.11.2026"
-plinth,Плинтус 2.5 м (эконом),штука,1200,2.5,1,эконом,заполнить,,нет
-plinth,Плинтус 2.5 м (оптимум),штука,2600,2.5,1,оптимум,заполнить,,нет
-plinth,Плинтус 2.5 м (премиум),штука,5200,2.5,1,премиум,заполнить,,нет
+plinth,"Плинтус Orac Decor SX194, 2 м",штука,2550,2.0,1,эконом,Центр Красок,https://centr-krasok.kz/catalog/plintus_1/sx194_plintus_200_x_1_x_2/,"да, 03.12.2026 (длина 2 м из названия 200)"
+plinth,"Плинтус Orac Decor SX183 дюрополимер 200x7,5 см",штука,6200,2.0,1,оптимум,Центр Красок,https://centr-krasok.kz/catalog/plintus_1/sx183_plintus_dyuropilemer_200_kh_7_5_kh_1_3/,"да, 03.12.2026 (длина 2 м из названия 200)"
+plinth,"Плинтус Orac Decor SX173, 200x10 см",штука,8000,2.0,1,премиум,Центр Красок,https://centr-krasok.kz/catalog/plintus_1/sx173_plintus_200_x_10_x_1_6/,"да, 03.12.2026 (длина 2 м из названия 200)"
 plinth,Крепёж и уголки (комплект),комплект,900,10.0,1,любой,заполнить,,нет
