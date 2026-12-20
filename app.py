@@ -15,18 +15,24 @@ h2, h3 { font-weight: 800 !important; }
 input, textarea, [data-baseweb="select"] div { font-size: 1rem !important; font-weight: 600 !important; }
 button[data-baseweb="tab"] p { font-size: 1.05rem !important; font-weight: 700 !important; }
 [data-testid="stAlert"] p { font-size: 1rem !important; font-weight: 600 !important; }
-.stButton > button, .stDownloadButton > button { font-size: 1rem !important; font-weight: 700 !important; padding: .4rem 1rem; border-radius: 12px; border: 2px solid #ff4b4b; }
-.stButton > button:hover, .stDownloadButton > button:hover { background: #ff4b4b; color: #fff; border-color: #ff4b4b; }
+.stButton > button, .stDownloadButton > button { font-size: 1rem !important; font-weight: 700 !important; padding: .4rem 1rem; border-radius: 12px; border: 2px solid #0f766e; }
+.stButton > button:hover, .stDownloadButton > button:hover { background: #0f766e; color: #fff; border-color: #0f766e; }
 [data-testid="stMetric"] { border: 1px solid rgba(128,128,128,.3); border-radius: 14px; padding: 10px 14px; background: rgba(128,128,128,.07); }
 [data-testid="stMetricLabel"] p { font-size: 1rem !important; font-weight: 700 !important; }
 [data-testid="stMetricValue"] { font-size: 1.6rem !important; font-weight: 800 !important; }
+span[data-baseweb="tag"] { background-color: #0f766e !important; }
+span[data-baseweb="tag"] span, span[data-baseweb="tag"] svg { color: #fff !important; fill: #fff !important; }
+label[data-baseweb="radio"]:has(input:checked) > div:first-child { background-color: #0f766e !important; border-color: #0f766e !important; }
+div[data-baseweb="tab-highlight"] { background-color: #0f766e !important; }
+button[data-baseweb="tab"][aria-selected="true"] p { color: #0f766e !important; }
+[data-baseweb="input"]:focus-within, [data-baseweb="select"]:focus-within > div, [data-baseweb="base-input"]:focus-within { border-color: #0f766e !important; }
 .rtable-wrap { overflow-x: auto; margin: .5rem 0 1rem; }
 .rtable { width: 100%; border-collapse: collapse; font-size: .95rem; font-weight: 500; }
-.rtable th { text-align: left; font-weight: 800; padding: 9px 12px; background: rgba(255,75,75,.14); border-bottom: 2px solid #ff4b4b; white-space: nowrap; }
+.rtable th { text-align: left; font-weight: 800; padding: 9px 12px; background: rgba(15,118,110,.14); border-bottom: 2px solid #0f766e; white-space: nowrap; }
 .rtable td { padding: 8px 12px; border-bottom: 1px solid rgba(128,128,128,.3); vertical-align: top; }
 .rtable td.num { text-align: right; white-space: nowrap; font-weight: 700; }
 .rtable tr:hover td { background: rgba(128,128,128,.08); }
-.rtable a { font-weight: 700; text-decoration: none; border-bottom: 2px solid #ff4b4b; }
+.rtable a { font-weight: 700; text-decoration: none; border-bottom: 2px solid #0f766e; }
 </style>""", unsafe_allow_html=True)
 CAT = pd.read_csv("catalog.csv").fillna("")
 _FREE = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"]
