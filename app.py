@@ -71,7 +71,17 @@ def calc(L, W, H, works, tier):
 def make_xlsx(df):
     b = io.BytesIO()
     out = pd.concat([df, pd.DataFrame([{"Материал": "ИТОГО", "Сумма, ₸": int(df["Сумма, ₸"].sum())}])])
-    out.to_excel(b, index=False, sheet_name="Смета")
+    with pd.ExcelWriter(b, engine="openpyxl") as w:
+        out.to_excel(w, index=False, sheet_name="Смета")
+        ws = w.sheets["Смета"]
+        col = list(out.columns).index("Ссылка") + 1
+        for row in range(2, ws.max_row + 1):
+            c = ws.cell(row=row, column=col)
+            if isinstance(c.value, str) and c.value.startswith("http"):
+                c.hyperlink = c.value
+                c.style = "Hyperlink"
+        for letter, width in zip("ABCDEFGHI", [18, 55, 9, 18, 10, 12, 18, 40, 16]):
+            ws.column_dimensions[letter].width = width
     return b.getvalue()
 
 def make_pdf(df, title):
@@ -85,7 +95,7 @@ def make_pdf(df, title):
     for c, w in zip(cols, ws): pdf.cell(w, 7, c, border=1)
     pdf.ln()
     for _, r in df.iterrows():
-        for c, w in zip(cols, ws): pdf.cell(w, 7, str(r[c])[:55], border=1)
+        for c, w in zip(cols, ws): pdf.cell(w, 7, str(r[c])[:55], border=1, link=(r["Ссылка"] if c == "Материал" else ""))
         pdf.ln()
     pdf.set_font("D", size=11); pdf.cell(0, 10, f"ИТОГО: {int(df['Сумма, ₸'].sum()):,} ₸".replace(",", " "), new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("D", size=8); pdf.cell(0, 6, "Смета ориентировочная и не заменяет замер и осмотр мастера.")
@@ -95,6 +105,13 @@ def db():
     con = sqlite3.connect("projects.db")
     con.execute("create table if not exists p(id integer primary key, ts text, name text, total int, data text)")
     return con
+
+def show_table(df):
+    d = df.copy()
+    if "Ссылка" in d:
+        d["Ссылка"] = d["Ссылка"].where(d["Ссылка"] != "", None)
+    st.dataframe(d, width="stretch", hide_index=True,
+                 column_config={"Ссылка": st.column_config.LinkColumn("Ссылка", display_text="Открыть ↗")})
 
 fmt = lambda v: f"{int(v):,} ₸".replace(",", " ")
 st.title("🏠 RemontAI")
@@ -136,7 +153,7 @@ with tab1:
         fit = [i for i, t in enumerate(TIERS) if tot[t] <= budget]
         tier = st.radio("Выбранный вариант", TIERS, index=fit[-1] if fit else 0, horizontal=True)
         df = calc(L, W, H, works, tier)
-        st.dataframe(df, width="stretch", hide_index=True)
+        show_table(df)
         st.subheader(f"Итого: {fmt(df['Сумма, ₸'].sum())}")
         if st.button("💬 Объяснить выбор"):
             if not get_key(): st.error("Нужен GEMINI_API_KEY.")
@@ -161,4 +178,4 @@ with tab2:
     if not rows: st.info("Сохранённых проектов пока нет.")
     for i, ts, name, total, data in rows:
         with st.expander(f"{name} · {ts} · {fmt(total)}"):
-            st.dataframe(pd.read_json(io.StringIO(data)), width="stretch", hide_index=True)
+            show_table(pd.read_json(io.StringIO(data)))
