@@ -4,6 +4,30 @@ import streamlit as st
 from PIL import Image
 
 st.set_page_config(page_title="RemontAI", page_icon="🏠", layout="wide")
+st.markdown("""<style>
+html { font-size: 118%; }
+.stApp, .stApp p, .stApp li, .stApp label, .stApp span { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+.stApp p, .stApp li, .stApp label, [data-testid="stMarkdownContainer"] { font-weight: 500; line-height: 1.55; }
+h1 { font-size: 2.6rem !important; font-weight: 800 !important; letter-spacing: -0.5px; }
+h2, h3 { font-weight: 800 !important; }
+[data-testid="stCaptionContainer"] p { font-size: 1.1rem !important; font-weight: 600 !important; opacity: .8; }
+[data-testid="stWidgetLabel"] p { font-size: 1.05rem !important; font-weight: 700 !important; }
+input, textarea, [data-baseweb="select"] div { font-size: 1.05rem !important; font-weight: 600 !important; }
+button[data-baseweb="tab"] p { font-size: 1.15rem !important; font-weight: 700 !important; }
+[data-testid="stAlert"] p { font-size: 1.05rem !important; font-weight: 600 !important; }
+.stButton > button, .stDownloadButton > button { font-size: 1.05rem !important; font-weight: 700 !important; padding: .6rem 1.2rem; border-radius: 12px; border: 2px solid #ff4b4b; }
+.stButton > button:hover, .stDownloadButton > button:hover { background: #ff4b4b; color: #fff; border-color: #ff4b4b; }
+[data-testid="stMetric"] { border: 1px solid rgba(128,128,128,.3); border-radius: 14px; padding: 14px 18px; background: rgba(128,128,128,.07); }
+[data-testid="stMetricLabel"] p { font-size: 1.1rem !important; font-weight: 700 !important; }
+[data-testid="stMetricValue"] { font-size: 2.1rem !important; font-weight: 800 !important; }
+.rtable-wrap { overflow-x: auto; margin: .5rem 0 1rem; }
+.rtable { width: 100%; border-collapse: collapse; font-size: 1rem; font-weight: 500; }
+.rtable th { text-align: left; font-weight: 800; padding: 12px 14px; background: rgba(255,75,75,.14); border-bottom: 2px solid #ff4b4b; white-space: nowrap; }
+.rtable td { padding: 11px 14px; border-bottom: 1px solid rgba(128,128,128,.3); vertical-align: top; }
+.rtable td.num { text-align: right; white-space: nowrap; font-weight: 700; }
+.rtable tr:hover td { background: rgba(128,128,128,.08); }
+.rtable a { font-weight: 700; text-decoration: none; border-bottom: 2px solid #ff4b4b; }
+</style>""", unsafe_allow_html=True)
 CAT = pd.read_csv("catalog.csv").fillna("")
 _FREE = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"]
 # у каждой модели свой дневной лимит бесплатного уровня: при ошибке 429 переходим к следующей
@@ -151,13 +175,23 @@ def db():
     return con
 
 def show_table(df):
-    d = df.copy()
-    if "Ссылка" in d:
-        d["Ссылка"] = d["Ссылка"].where(d["Ссылка"] != "", None)
-    d = d.rename(columns=T["cols"])
-    link = T["cols"].get("Ссылка", "Ссылка")
-    st.dataframe(d, width="stretch", hide_index=True,
-                 column_config={link: st.column_config.LinkColumn(link, display_text=T["open"])})
+    import html
+    th = "".join(f"<th>{html.escape(str(T['cols'].get(c, c)))}</th>" for c in df.columns)
+    body = ""
+    for _, r in df.iterrows():
+        tds = ""
+        for c in df.columns:
+            v = r[c]
+            if c == "Ссылка":
+                tds += (f'<td><a href="{html.escape(str(v), quote=True)}" target="_blank" rel="noopener">{T["open"]}</a></td>'
+                        if isinstance(v, str) and v.startswith("http") else "<td></td>")
+            elif c in ("Цена, ₸", "Сумма, ₸"):
+                tds += f'<td class="num">{int(v):,}</td>'.replace(",", " ")
+            else:
+                tds += f"<td>{html.escape(str(v))}</td>"
+        body += f"<tr>{tds}</tr>"
+    st.markdown(f'<div class="rtable-wrap"><table class="rtable"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>',
+                unsafe_allow_html=True)
 
 fmt = lambda v: f"{int(v):,} ₸".replace(",", " ")
 st.title("🏠 RemontAI")
