@@ -5,7 +5,9 @@ from PIL import Image
 
 st.set_page_config(page_title="RemontAI", page_icon="🏠", layout="wide")
 CAT = pd.read_csv("catalog.csv").fillna("")
-MODELS = [os.getenv("GEMINI_MODEL", "gemini-3.8-flash"), "gemini-3.7-flash"]
+_FREE = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3-flash-preview"]
+# у каждой модели свой дневной лимит бесплатного уровня: при ошибке 429 переходим к следующей
+MODELS = list(dict.fromkeys([os.getenv("GEMINI_MODEL", _FREE[0])] + _FREE))
 WORKS = {"walls_paint": "Покраска стен", "walls_wallpaper": "Поклейка обоев",
          "floor_laminate": "Укладка ламината", "ceiling_paint": "Покраска потолка",
          "plinth": "Монтаж плинтуса"}
@@ -36,7 +38,7 @@ def gemini(contents):
                 t = str(e)
                 if "429" in t or "RESOURCE_EXHAUSTED" in t:
                     continue  # дневной лимит этой модели исчерпан: сразу пробуем другую
-                busy = busy or "503" in t or "UNAVAILABLE" in t
+                busy = True  # любая другая ошибка (503, 504, таймаут): один повтор после паузы
         if not busy:
             break
         time.sleep(4)  # перегрузка Google: одна короткая повторная попытка
@@ -50,7 +52,7 @@ def analyze(img, room, style):
     p = (f"Ты опытный прораб в Алматы. По фото комнаты ({room}, желаемый стиль: {style}) оцени состояние поверхностей. "
          'Верни ТОЛЬКО JSON: {"walls":"кратко","floor":"кратко","ceiling":"кратко","works":[...],"reason":"1-2 предложения"}. '
          f"Поле works только из списка {list(WORKS)}; выбирай лишь то, что реально нужно по фото.")
-    img = img.copy(); img.thumbnail((1024, 1024))  # уменьшаем фото: быстрее и дешевле
+    img = img.copy(); img.thumbnail((800, 800))  # уменьшаем фото: быстрее и дешевле
     t = gemini([p, img]).strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
     return json.loads(t)
 
